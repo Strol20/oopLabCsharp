@@ -13,17 +13,15 @@ namespace oop_lab
     {
         // 1. Глобальний статичний об'єкт N21
         //Singeltone
-        private static myEditor _instance;
+        // Лейзі ініціалізація для забезпечення потокобезпечності
+        private static readonly Lazy<myEditor> _instance =
+        new Lazy<myEditor>(() => new myEditor());
 
         private myEditor()
         { }
         public static myEditor getInstance()
         {
-            if (_instance == null)
-            {
-                _instance = new myEditor();
-            }
-            return _instance;
+            return _instance.Value;
         }
 
         // 2. Стан редактора (перенесено з Form1)
