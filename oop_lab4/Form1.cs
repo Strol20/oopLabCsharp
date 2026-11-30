@@ -10,6 +10,7 @@ namespace oop_lab
         {
             InitializeComponent();
             this.DoubleBuffered = true;
+            InitTableForm();
         }
 
         private void Form1_Paint(object sender, PaintEventArgs e)

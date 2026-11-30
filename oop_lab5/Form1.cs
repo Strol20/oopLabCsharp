@@ -3,8 +3,10 @@ using System.Net;
 using System.Windows.Forms;
 namespace oop_lab
 {
+    
     public partial class Form1 : Form
     {
+        private MyTableForm _tableForm;
         myEditor editor = myEditor.getInstance();
         public Form1()
         {
@@ -14,9 +16,6 @@ namespace oop_lab
 
         private void Form1_Paint(object sender, PaintEventArgs e)
         {
-            // Не робе. Із за пари строчик коду, заважало виправити мерцання навіть з DoubleBuffered = true;
-            //Graphics g;
-            //g = CreateGraphics();
             Graphics g = e.Graphics;
             editor.paint(sender, e);
         }
@@ -46,8 +45,6 @@ namespace oop_lab
         {
             editor.MouseMove(e, this);
         }
-
-
 
         //Метод для вибору форми малювання і для оновлення стану кнопок та пунктів меню
         private void SelectShape(string shapeName)
@@ -100,9 +97,28 @@ namespace oop_lab
             }
         }
 
+
+
+        private void InitTableForm()
+        {
+            _tableForm = new MyTableForm();
+        }
         private void tableToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
+            if (_tableForm == null)
+            {
+                InitTableForm();
+            }
+
+            if (_tableForm!.Visible)
+            {
+                _tableForm.Hide();
+            }
+            else
+            {
+                _tableForm.Show(this);
+            }
         }
     }
 }
