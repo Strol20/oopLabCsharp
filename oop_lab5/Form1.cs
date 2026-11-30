@@ -12,6 +12,7 @@ namespace oop_lab
         {
             InitializeComponent();
             this.DoubleBuffered = true;
+
         }
 
         private void Form1_Paint(object sender, PaintEventArgs e)
