@@ -12,23 +12,20 @@ namespace oop_lab
 {
     public partial class MyTableForm : Form
     {
+        ///Підписка
         public event Action<int>? RowSelected;
         public event Action<int>? RowDeleted;
+
+        
         public MyTableForm()
         {
             InitializeComponent();
-            dataGridView1.SelectionChanged += DataGridView1_SelectionChanged;
-            dataGridView1.KeyDown += DataGridView1_KeyDown;
-        }
-        public void AddObjectRow(string name, int x1, int y1, int x2, int y2)
-        {
-            dataGridView1.Rows.Add(name, x1, y1, x2, y2);
+            var editor = myEditor.getInstance();
         }
 
-        // Очищення таблиці (наприклад, при завантаженні нового файлу)
-        public void ClearTable()
+        public void AddRow(int index, Shape shape)
         {
-            dataGridView1.Rows.Clear();
+            dataGridView1.Rows.Add(shape.Name, shape.X1, shape.X2, shape.Y1, shape.Y2);
         }
     }
 }

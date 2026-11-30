@@ -12,20 +12,33 @@ namespace oop_lab
     public class myEditor
     {
         // 1. Глобальний статичний об'єкт N21
-        //Singeltone
+        // Singeltone
         // Лейзі ініціалізація для забезпечення потокобезпечності
         private static readonly Lazy<myEditor> _instance =
         new Lazy<myEditor>(() => new myEditor());
-
         private myEditor()
         { }
         public static myEditor getInstance()
         {
             return _instance.Value;
+
         }
 
-        // 2. Стан редактора (перенесено з Form1)
-        Point click;
+        //Створення підписки-------------
+        //Підписка з індексом ----
+        public event Action<int, Shape, int, int, int, int>? ShapeAdded;
+
+
+        // Метод для отримання об'єкта Shape за індексом    
+        public Shape GetShape(int i)
+        {
+            return pcshape[i];
+        }
+
+
+
+        // 2. Стан редактора
+        Point startPoint;
         Point currentPoint;
         bool isDrawing = false; // Чи малюємо зараз лінію чи ні
 
@@ -60,7 +73,7 @@ namespace oop_lab
         {
 
                 isDrawing = true;
-                click = e.Location;
+                startPoint = e.Location;
                 currentPoint = e.Location;
                 currentDrawingShape = CreateShapeInstance(currentShapePrototype);
                 canvas.Invalidate();
@@ -70,10 +83,11 @@ namespace oop_lab
         {
                 currentPoint = e.Location;
 
-                currentDrawingShape.SetCoordinates(click.X, click.Y, currentPoint.X, currentPoint.Y);
+                currentDrawingShape.SetCoordinates(startPoint.X, startPoint.Y, currentPoint.X, currentPoint.Y);
 
-                // TODO: Новий методля для обмеження динамічного масиву
+                // TODO: Новий метод для для обмеження динамічного масиву
                 AddShapeToDynamicArray(currentDrawingShape);
+                ShapeAdded?.Invoke(shapeCount - 1, currentDrawingShape, startPoint.X, startPoint.Y, currentPoint.X, currentPoint.Y);
                 currentDrawingShape = null;
                 isDrawing = false;
 
@@ -129,7 +143,7 @@ namespace oop_lab
             }
             if (isDrawing)
             {
-                currentDrawingShape.SetCoordinates(click.X, click.Y, currentPoint.X, currentPoint.Y);
+                currentDrawingShape.SetCoordinates(startPoint.X, startPoint.Y, currentPoint.X, currentPoint.Y);
                 currentDrawingShape.Draw(g, isDrawing);
             }
         }

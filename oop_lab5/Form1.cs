@@ -98,8 +98,6 @@ namespace oop_lab
             }
         }
 
-
-
         private void InitTableForm()
         {
             _tableForm = new MyTableForm();
@@ -107,7 +105,7 @@ namespace oop_lab
         private void tableToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
-            if (_tableForm == null)
+            if (_tableForm == null || _tableForm.IsDisposed)
             {
                 InitTableForm();
             }
