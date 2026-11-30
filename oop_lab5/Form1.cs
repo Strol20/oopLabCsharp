@@ -3,7 +3,7 @@ using System.Net;
 using System.Windows.Forms;
 namespace oop_lab
 {
-    
+    // Мені хочеться плакати 
     public partial class Form1 : Form
     {
         private MyTableForm _tableForm;
@@ -12,8 +12,9 @@ namespace oop_lab
         {
             InitializeComponent();
             this.DoubleBuffered = true;
-
         }
+
+
 
         private void Form1_Paint(object sender, PaintEventArgs e)
         {
@@ -100,7 +101,46 @@ namespace oop_lab
 
         private void InitTableForm()
         {
+
             _tableForm = new MyTableForm();
+
+            _tableForm.TableInitialized += () =>
+            {
+                _tableForm.ClearRows();
+                for (int i = 0; i < editor.Count(); i++)
+                {
+                    Shape shape = editor.GetShape(i);
+                    if (shape != null)
+                    {
+                        _tableForm.AddRow(shape.Name, shape.X1, shape.Y1, shape.X2, shape.Y2);
+                    }
+                }
+            };
+
+            // Коли користувач намалював нову фігуру або завантажив файл:
+            editor.ShapeAdded += shape =>
+            {
+                if (_tableForm != null && !_tableForm.IsDisposed)
+                {
+                    _tableForm.AddRow(shape.Name, shape.X1, shape.Y1, shape.X2, shape.Y2);
+                }
+            };
+
+
+
+            //// Бонус 1: перенесли сюда, где _tableForm уже создан
+            //_tableForm.RowSelected += index =>
+            //{
+            //    editor.SelectShape(index);
+            //    this.Invalidate();
+            //};
+
+            //// Бонус 2: перенесли сюда
+            //_tableForm.RowDeleted += index =>
+            //{
+            //    editor.RemoveShape(index);
+            //    this.Invalidate();
+            //};
         }
         private void tableToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -108,8 +148,9 @@ namespace oop_lab
             if (_tableForm == null || _tableForm.IsDisposed)
             {
                 InitTableForm();
+           
             }
-
+            // Закриття форми, якщо вона вже відкрита, або відкриття, якщо вона закрита
             if (_tableForm!.Visible)
             {
                 _tableForm.Hide();

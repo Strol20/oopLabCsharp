@@ -13,6 +13,12 @@ namespace oop_lab
     public partial class MyTableForm : Form
     {
         ///Підписка
+        /// <summary>
+        ///
+        /// </summary>
+        /// 
+
+        public event Action? TableInitialized;
         public event Action<int>? RowSelected;
         public event Action<int>? RowDeleted;
 
@@ -23,10 +29,15 @@ namespace oop_lab
             var editor = myEditor.getInstance();
         }
 
-        public void AddRow(int index, Shape shape)
+        public void AddRow(string name, int x1, int y1, int x2, int y2)
         {
-            dataGridView1.Rows.Add(shape.Name, shape.X1, shape.X2, shape.Y1, shape.Y2);
+            dataGridView1.Rows.Add(name, x1, y1, x2, y2);
         }
+        public void ClearRows()
+        {
+            dataGridView1.Rows.Clear();
+        }
+
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             if (e.CloseReason == CloseReason.UserClosing)

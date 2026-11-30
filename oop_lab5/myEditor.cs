@@ -26,7 +26,8 @@ namespace oop_lab
 
         //Створення підписки-------------
         //Підписка з індексом ----
-        public event Action<int, Shape, int, int, int, int>? ShapeAdded;
+        public event Action<Shape>? ShapeAdded;
+
 
 
         // Метод для отримання об'єкта Shape за індексом    
@@ -34,6 +35,9 @@ namespace oop_lab
         {
             return pcshape[i];
         }
+
+        //Кількість фігур у редакторі
+        public int Count() {  return shapeCount;  }
 
 
 
@@ -87,7 +91,7 @@ namespace oop_lab
 
                 // TODO: Новий метод для для обмеження динамічного масиву
                 AddShapeToDynamicArray(currentDrawingShape);
-                ShapeAdded?.Invoke(shapeCount - 1, currentDrawingShape, startPoint.X, startPoint.Y, currentPoint.X, currentPoint.Y);
+                ShapeAdded?.Invoke(currentDrawingShape);
                 currentDrawingShape = null;
                 isDrawing = false;
 
