@@ -27,5 +27,14 @@ namespace oop_lab
         {
             dataGridView1.Rows.Add(shape.Name, shape.X1, shape.X2, shape.Y1, shape.Y2);
         }
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel = true;
+                this.Hide();
+            }
+            base.OnFormClosing(e);
+        }
     }
 }
