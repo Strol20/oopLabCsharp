@@ -127,7 +127,7 @@
   <data name="toolStripButton1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAIISURBVHhe7dzRbdswFAXQjNARShKGP91ROoo3SDdoNmg3
+        YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAIISURBVHhe7dzRbdswFAXQjNARShKGP91ROoo3SDdoNmg3
         aDexN7A3sDdoQYD9eZFR1JAouj4HuF+OxAcykmiKycsLAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAebzeZT
         zvk1pfQj53zIOf8KObTPXuvPxuN5QNvt9mNK6WvO+TQx4H/LqR5bzxHPy+B2u92HUsq3iUG9K/Vc9Zyx
         HQZUSvmcc77EQZwhl3ru2B4DmfOqv5XaRmyXldXbc5vAvRuwJVLb8kgYSM/B/5PaZqyDFfS47d9KKeUt
@@ -142,7 +142,7 @@
   <data name="toolStripButton2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAICSURBVHhe7dnBbdRQGIXRlEALtjXroQRKSSnpICVAR9AB
+        YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAICSURBVHhe7dnBbdRQGIXRlEALtjXroQRKSSnpICVAR9AB
         JUAHIEuJlDxNyN1kwf3Pkd5mEq+uR5a/ubsDAAAAAAAAAAAAAD7e9Xr9tH7GEOf4+75/P47j6/o3yj2P
         v+/7n/O4CQa5XC6f933/+Tz+i3O//i9lnsb/dWN8N0G74zi+vDP++Sj4tl5HgfObvY69HuOXSsbftu1h
         vY4C27Y9rmPfOJ77jc5Xuxtjr8f4bc53/GD83+cbwXot/7k18LxxjN8oHP+H8Qv9o+69Gt+PP4WCumf8
@@ -157,7 +157,7 @@
   <data name="toolStripButton3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAMvSURBVHhe7dCxUQUBEMPQq+X3Tp2QP8LlcCLNKLf1PBER
+        YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAMvSURBVHhe7dCxUQUBEMPQq+X3Tp2QP8LlcCLNKLf1PBER
         EREREREREREREREREREREb/4fD7f+X/af44D813tP8eB+a72n+PAfFf7z3Hg99eTf6h97T/HgR7Im/a1
         /xwHeiBv2tf+cxzogbxpX/vPcaAH8qZ97T/HgR7Im/a1/xwHeiBv2tf+cxzogbxpX/vPcaAH8qZ97T/H
         gR7Im/a1/xwHeiBv2tf+cxzogbxpX/vPcaAH8qZ97T/HgR7Im/a1/xwHeiBv2tf+cxzogbxpX/vPcaAH
@@ -177,7 +177,7 @@
   <data name="toolStripButton4.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAVaSURBVHhe7Z3tcds4EIZTwpVwBOXxT18HuQ6SDpQOch04
+        YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAVaSURBVHhe7Z3tcds4EIZTwpVwBOXxT18HuQ6SDpQOch04
         HcQd3HVw7uDcgd2B3YHVQW5ez9JDrwBJtkhxAT3PzM4kY5AEwMV+kSI+fQIAAAAAAAAAAAAAAAAAAAAA
         AAAAAAAAAAAAAABYmMvLy9/7vv+SUroepO/7v7uu+2+QlNKvsYz/prbu2C86p78OBGG1Wn3Wjeq67t+U
         0rO/uRPKs13jWtf0/YATkVJad133M6V0n7lJp5Z768va9xMmRCbYJnrOFX6sPMo64C4mxFb7ls/eI5uU
@@ -206,7 +206,7 @@
   <data name="toolStripButton5.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAABLPSURBVHhe7d3dcRw31gbgDsEZLEPYDOwMrAzWITgDKwM7
+        YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAABLPSURBVHhe7d3dcRw31gbgDsEZLEPYDOwMrAzWITgDKwM7
         AykDKQMpAzsDOwP7am/2Yrfe+jhb/LBDipppoNE4z1N1qlw0Of2jC/QAB29vGwAAAAAAAAAAAAAAAAAA
         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA1/X3btm+3bftp
@@ -293,7 +293,7 @@
   <data name="toolStripButton6.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAABaWSURBVHhe7d09rrVZcYbhPQSG4BEghkBskcMAGECTW+DI
+        YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAABaWSURBVHhe7d09rrVZcYbhPQSG4BEghkBskcMAGECTW+DI
         6swIEZCZGZjMFgmkjhx5HBDZAuEfbalpH57eTX91ap9z6q11XdKd2NBa6KtVvfZrwLcbAAAAAAAAAAAA
         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

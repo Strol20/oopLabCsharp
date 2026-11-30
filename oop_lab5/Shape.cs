@@ -16,6 +16,16 @@ namespace oop_lab
         protected Color mainColorPen = Color.Black;
         protected Color mainColorBrush = Color.Black;
 
+        public string Name => GetType().Name;   // ім'я типу = ключ у файлі та в фабриці
+        public int X1 => x1;
+        public int Y1 => y1;
+        public int X2 => x2;
+        public int Y2 => y2;
+        public string Serialize()
+        {
+            return $"{Name} {x1} {y1} {x2} {y2}";
+        }
+
 
         public void SetCoordinates(int x1, int y1, int x2, int y2) // для кординат
         {

@@ -39,7 +39,7 @@ namespace oop_lab
                     isDrawing = false;
                     editor.MouseUp(e, this);
                 }
-                
+
             }
         }
         private void Form1_MouseMove(object sender, MouseEventArgs e)
@@ -64,7 +64,7 @@ namespace oop_lab
                 {
                     if (item is ToolStripButton btn)
                     {
-                         btn.Checked = (btn.Text == shapeName);
+                        btn.Checked = (btn.Text == shapeName);
                     }
                 }
             }
@@ -76,7 +76,7 @@ namespace oop_lab
                 {
                     if (item is ToolStripMenuItem menuItem)
                     {
-                            menuItem.Checked = (menuItem.Text == shapeName);
+                        menuItem.Checked = (menuItem.Text == shapeName);
                     }
                 }
             }
@@ -88,7 +88,7 @@ namespace oop_lab
         {
             if (sender is ToolStripMenuItem clickedItem)
             {
-                SelectShape(clickedItem.Text); 
+                SelectShape(clickedItem.Text);
             }
         }
 
@@ -96,8 +96,13 @@ namespace oop_lab
         {
             if (sender is ToolStripButton clickedItem)
             {
-                SelectShape(clickedItem.Text); 
+                SelectShape(clickedItem.Text);
             }
+        }
+
+        private void tableToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
