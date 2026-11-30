@@ -104,18 +104,14 @@ namespace oop_lab
 
             _tableForm = new MyTableForm();
 
-            _tableForm.TableInitialized += () =>
+            for (int i = 0; i < editor.Count(); i++)
             {
-                _tableForm.ClearRows();
-                for (int i = 0; i < editor.Count(); i++)
+                Shape shape = editor.GetShape(i);
+                if (shape != null)
                 {
-                    Shape shape = editor.GetShape(i);
-                    if (shape != null)
-                    {
-                        _tableForm.AddRow(shape.Name, shape.X1, shape.Y1, shape.X2, shape.Y2);
-                    }
+                    _tableForm.AddRow(shape.Name, shape.X1, shape.Y1, shape.X2, shape.Y2);
                 }
-            };
+            }
 
             // Коли користувач намалював нову фігуру або завантажив файл:
             editor.ShapeAdded += shape =>
@@ -126,16 +122,12 @@ namespace oop_lab
                 }
             };
 
+            _tableForm.RowSelected += index =>
+            {
+                editor.SelectShape(index);
+                this.Invalidate();
+            };
 
-
-            //// Бонус 1: перенесли сюда, где _tableForm уже создан
-            //_tableForm.RowSelected += index =>
-            //{
-            //    editor.SelectShape(index);
-            //    this.Invalidate();
-            //};
-
-            //// Бонус 2: перенесли сюда
             //_tableForm.RowDeleted += index =>
             //{
             //    editor.RemoveShape(index);
@@ -148,7 +140,7 @@ namespace oop_lab
             if (_tableForm == null || _tableForm.IsDisposed)
             {
                 InitTableForm();
-           
+
             }
             // Закриття форми, якщо вона вже відкрита, або відкриття, якщо вона закрита
             if (_tableForm!.Visible)

@@ -37,7 +37,7 @@ namespace oop_lab
         }
 
         //Кількість фігур у редакторі
-        public int Count() {  return shapeCount;  }
+        public int Count() { return shapeCount; }
 
 
 
@@ -76,26 +76,26 @@ namespace oop_lab
         public void MouseDown(MouseEventArgs e, Control canvas)
         {
 
-                isDrawing = true;
-                startPoint = e.Location;
-                currentPoint = e.Location;
-                currentDrawingShape = CreateShapeInstance(currentShapePrototype);
-                canvas.Invalidate();
+            isDrawing = true;
+            startPoint = e.Location;
+            currentPoint = e.Location;
+            currentDrawingShape = CreateShapeInstance(currentShapePrototype);
+            canvas.Invalidate();
         }
 
         public void MouseUp(MouseEventArgs e, Control canvas)
         {
-                currentPoint = e.Location;
+            currentPoint = e.Location;
 
-                currentDrawingShape.SetCoordinates(startPoint.X, startPoint.Y, currentPoint.X, currentPoint.Y);
+            currentDrawingShape.SetCoordinates(startPoint.X, startPoint.Y, currentPoint.X, currentPoint.Y);
 
-                // TODO: Новий метод для для обмеження динамічного масиву
-                AddShapeToDynamicArray(currentDrawingShape);
-                ShapeAdded?.Invoke(currentDrawingShape);
-                currentDrawingShape = null;
-                isDrawing = false;
+            // TODO: Новий метод для для обмеження динамічного масиву
+            AddShapeToDynamicArray(currentDrawingShape);
+            ShapeAdded?.Invoke(currentDrawingShape);
+            currentDrawingShape = null;
+            isDrawing = false;
 
-                canvas.Invalidate();
+            canvas.Invalidate();
 
         }
         public void MouseMove(MouseEventArgs e, Control canvas)
@@ -134,6 +134,35 @@ namespace oop_lab
                 _ => throw new InvalidOperationException("Unknown shape type"),
             };
         }
+        public void RemoveShape(int index)
+        {
+            if (index >= 0 && index < shapeCount)
+            {
+                // Звільняємо пам'ять для видаленої фігури
+                pcshape[index] = null;
+                // Зсуваємо всі елементи після видаленої фігури на одну позицію вліво
+                for (int i = index; i < shapeCount - 1; i++)
+                {
+                    pcshape[i] = pcshape[i + 1];
+                }
+                // Зменшуємо лічильник кількості фігур
+                shapeCount--;
+            }
+        }
+
+        int _selectedIndex = -1;
+        public void SelectShape(int index)
+        {
+            if (index >= 0 && index < shapeCount)
+            {
+                _selectedIndex = index;
+            }
+            else
+            {
+                _selectedIndex = -1;
+            }
+
+        }
 
         public void paint(object sender, PaintEventArgs e)
         {
@@ -142,8 +171,16 @@ namespace oop_lab
             {
                 if (pcshape[i] != null)
                 {
-                    pcshape[i].Draw(g);
+                    if (i == _selectedIndex)
+                    {
+                        pcshape[i].Draw(g, true);
+                    }
+                    else
+                    {
+                        pcshape[i].Draw(g);
+                    }
                 }
+                
             }
             if (isDrawing)
             {

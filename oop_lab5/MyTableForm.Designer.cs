@@ -44,13 +44,13 @@
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Shape, x1_cord, x2_cord, y1_cord, y2_cord });
             dataGridView1.Dock = DockStyle.Fill;
             dataGridView1.Location = new Point(0, 0);
-            dataGridView1.Margin = new Padding(4);
             dataGridView1.MultiSelect = false;
             dataGridView1.Name = "dataGridView1";
             dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(1000, 562);
+            dataGridView1.Size = new Size(800, 450);
             dataGridView1.TabIndex = 0;
+            dataGridView1.CellClick += dataGridView1_CellClick;
             // 
             // Shape
             // 
@@ -94,11 +94,10 @@
             // 
             // MyTableForm
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1000, 562);
+            ClientSize = new Size(800, 450);
             Controls.Add(dataGridView1);
-            Margin = new Padding(4);
             Name = "MyTableForm";
             Text = "MyTableForm";
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
