@@ -159,12 +159,20 @@ namespace oop_lab
 
         private void openToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            using var dlg = new OpenFileDialog
+            {
+                Title = "Відкрити файл з фігурами",
+                Filter = "Текстовий файл (*.txt)|*.txt|Усі файли (*.*)|*.*",
+                CheckFileExists = true
+            };
+            if (dlg.ShowDialog() != DialogResult.OK) return;
+
             if (_tableForm != null && !_tableForm.IsDisposed)
             {
                 _tableForm.Clear();
 
             }
-            editor.Load("shapes.txt");
+            editor.Load(dlg.FileName);
             this.Invalidate();
         }
     }

@@ -13,9 +13,6 @@ namespace oop_lab
     public partial class MyTableForm : Form
     {
         //Підписка
-
-
-        public event Action? TableInitialized;
         public event Action<int>? RowSelected;
         public event Action<int>? RowDeleted;
 
@@ -24,7 +21,6 @@ namespace oop_lab
         {
             InitializeComponent();
             Clear();
-            TableInitialized?.Invoke();
         }
 
         public void Clear()
