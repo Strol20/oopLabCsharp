@@ -17,6 +17,7 @@ namespace oop_lab
         protected Color mainColorBrush = Color.Black;
 
 
+
         public void SetCoordinates(int x1, int y1, int x2, int y2) // для кординат
         {
             this.x1 = x1;
