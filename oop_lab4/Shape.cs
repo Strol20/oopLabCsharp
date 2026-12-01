@@ -18,11 +18,6 @@ namespace oop_lab
 
         // Властивості для доступу до координатів та кольорів
         public string Name => GetType().Name;
-        public int X1 => x1;
-        public int Y1 => y1;
-        public int X2 => x2;
-        public int Y2 => y2;
-
 
         public void SetCoordinates(int x1, int y1, int x2, int y2) // для кординат
         {
