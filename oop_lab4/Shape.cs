@@ -16,8 +16,7 @@ namespace oop_lab
         protected Color mainColorPen = Color.Black;
         protected Color mainColorBrush = Color.Black;
 
-        // Властивості для доступу до координатів та кольорів
-        public string Name => GetType().Name;
+
 
         public void SetCoordinates(int x1, int y1, int x2, int y2) // для кординат
         {
