@@ -1,10 +1,11 @@
 ﻿using oop_lab;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace oop_lab
@@ -163,6 +164,85 @@ namespace oop_lab
             }
 
         }
+
+        public void Save(string path)
+        {
+            using var writer = new StreamWriter(path, false, System.Text.Encoding.UTF8);
+            for (int i = 0; i < shapeCount; i++)
+            {
+                if (pcshape[i] != null)
+                    writer.WriteLine(pcshape[i].Serialize());
+            }
+        }
+
+        // Завантаження з файлу. Спочатку весь файл розбирається, і лише якщо
+        // помилок немає, поточні фігури замінюються. Повертає кількість фігур.
+        public int Load(string filename)
+        {
+            if (!File.Exists(filename))
+            {
+                MessageBox.Show("Файл не знайдено!", "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return shapeCount;
+            }
+
+            var loadedShapes = new List<Shape>();
+            string[] lines = File.ReadAllLines(filename, System.Text.Encoding.UTF8);
+
+            for (int lineIndex = 0; lineIndex < lines.Length; lineIndex++)
+            {
+                string line = lines[lineIndex];
+                if (string.IsNullOrWhiteSpace(line)) continue;
+
+                string[] parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length != 5 ||
+                    !int.TryParse(parts[1], out int x1) ||
+                    !int.TryParse(parts[2], out int y1) ||
+                    !int.TryParse(parts[3], out int x2) ||
+                    !int.TryParse(parts[4], out int y2))
+                {
+                    MessageBox.Show($"Помилка формату у рядку {lineIndex + 1}. Завантаження скасовано.",
+                                    "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return shapeCount;
+                }
+
+                if (loadedShapes.Count >= N)
+                {
+                    MessageBox.Show($"У файлі більше фігур, ніж дозволяє ліміт масиву (N = {N})!",
+                                    "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return shapeCount;
+                }
+
+                try
+                {
+                    // Використовуємо вже існуючий у класі метод
+                    Shape shape = CreateShapeInstance(parts[0]);
+                    shape.SetCoordinates(x1, y1, x2, y2);
+                    loadedShapes.Add(shape);
+                }
+                catch (InvalidOperationException)
+                {
+                    MessageBox.Show($"Невідомий тип фігури '{parts[0]}' у рядку {lineIndex + 1}. Завантаження скасовано.",
+                                    "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return shapeCount;
+                }
+            }
+
+            // Якщо весь файл розібрано без помилок — очищаємо старий масив і записуємо нові дані
+            Array.Clear(pcshape, 0, shapeCount);
+            shapeCount = 0;
+            _selectedIndex = -1;
+
+            foreach (var shape in loadedShapes)
+            {
+                if (AddShapeToDynamicArray(shape))
+                {
+                    ShapeAdded?.Invoke(shape);
+                }
+            }
+
+            return shapeCount;
+        }
+
 
         public void paint(object sender, PaintEventArgs e)
         {

@@ -27,9 +27,15 @@ namespace oop_lab
         {
             InitializeComponent();
             var editor = myEditor.getInstance();
+            Clear();
             TableInitialized?.Invoke();
 
 
+        }
+
+        public void Clear()
+        {
+            dataGridView1.Rows.Clear();
         }
 
         public void AddRow(string name, int x1, int y1, int x2, int y2)

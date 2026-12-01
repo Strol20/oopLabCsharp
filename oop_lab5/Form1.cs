@@ -13,9 +13,6 @@ namespace oop_lab
             InitializeComponent();
             this.DoubleBuffered = true;
         }
-
-
-
         private void Form1_Paint(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -103,7 +100,6 @@ namespace oop_lab
         {
 
             _tableForm = new MyTableForm();
-
             for (int i = 0; i < editor.Count(); i++)
             {
                 Shape shape = editor.GetShape(i);
@@ -152,5 +148,22 @@ namespace oop_lab
                 _tableForm.Show(this);
             }
         }
+
+        private void saveToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            editor.Save("shapes.txt");
+        }
+
+        private void openToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _tableForm.Clear();
+            editor.Load("shapes.txt");
+            this.Invalidate();
+
+            
+
+
+        }
+
     }
 }
