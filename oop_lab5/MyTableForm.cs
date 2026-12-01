@@ -36,27 +36,6 @@ namespace oop_lab
         {
             dataGridView1.Rows.Add(name, x1, y1, x2, y2);
         }
-        public void ClearRows()
-        {
-            dataGridView1.Rows.Clear();
-        }
-        public void RemoveRow(int index)
-        {
-            if (index >= 0 && index < dataGridView1.Rows.Count)
-            {
-                dataGridView1.Rows.RemoveAt(index);
-                RowDeleted?.Invoke(index);
-            }
-        }
-        public void SelectRow(int index)
-        {
-            if (index >= 0 && index < dataGridView1.Rows.Count)
-            {
-                dataGridView1.ClearSelection();
-                dataGridView1.Rows[index].Selected = true;
-                RowSelected?.Invoke(index);
-            }
-        }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
@@ -69,7 +48,7 @@ namespace oop_lab
         }
 
         private int _lastClickedRow = -1;
-
+        //SelectRow
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0 && !dataGridView1.Rows[e.RowIndex].IsNewRow)
@@ -86,8 +65,14 @@ namespace oop_lab
                     _lastClickedRow = e.RowIndex;
                     RowSelected?.Invoke(e.RowIndex);
                 }
-
-
+            }
+        }
+        //DeleteRow
+        private void dataGridView1_RowsRemoved(object sender, DataGridViewRowsRemovedEventArgs e)
+        {
+            if (e.RowIndex >= 0 )
+            {
+                RowDeleted?.Invoke(e.RowIndex);
             }
         }
     }

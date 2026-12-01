@@ -128,11 +128,11 @@ namespace oop_lab
                 this.Invalidate();
             };
 
-            //_tableForm.RowDeleted += index =>
-            //{
-            //    editor.RemoveShape(index);
-            //    this.Invalidate();
-            //};
+            _tableForm.RowDeleted += index =>
+            {
+                editor.RemoveShape(index);
+                this.Invalidate();
+            };
         }
         private void tableToolStripMenuItem_Click(object sender, EventArgs e)
         {
