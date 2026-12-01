@@ -156,7 +156,13 @@ namespace oop_lab
 
         private void openToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            _tableForm.Clear();
+            if (_tableForm != null && !_tableForm.IsDisposed)
+            {
+                _tableForm.Clear();
+
+            }
+            
+
             editor.Load("shapes.txt");
             this.Invalidate();
 

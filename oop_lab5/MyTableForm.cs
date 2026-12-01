@@ -26,11 +26,8 @@ namespace oop_lab
         public MyTableForm()
         {
             InitializeComponent();
-            var editor = myEditor.getInstance();
             Clear();
             TableInitialized?.Invoke();
-
-
         }
 
         public void Clear()
