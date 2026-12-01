@@ -146,6 +146,8 @@ namespace oop_lab
                 {
                     pcshape[i] = pcshape[i + 1];
                 }
+                // Очищення останнього елемента при видаленні
+                pcshape[shapeCount - 1] = null;
                 // Зменшуємо лічильник кількості фігур
                 shapeCount--;
             }
@@ -162,7 +164,6 @@ namespace oop_lab
             {
                 _selectedIndex = -1;
             }
-
         }
 
         public void Save(string path)
@@ -260,7 +261,6 @@ namespace oop_lab
                         pcshape[i].Draw(g);
                     }
                 }
-                
             }
             if (isDrawing)
             {

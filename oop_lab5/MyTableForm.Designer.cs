@@ -31,8 +31,8 @@
             dataGridView1 = new DataGridView();
             Shape = new DataGridViewTextBoxColumn();
             x1_cord = new DataGridViewTextBoxColumn();
-            x2_cord = new DataGridViewTextBoxColumn();
             y1_cord = new DataGridViewTextBoxColumn();
+            x2_cord = new DataGridViewTextBoxColumn();
             y2_cord = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -41,10 +41,10 @@
             // 
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Shape, x1_cord, x2_cord, y1_cord, y2_cord });
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Shape, x1_cord, y1_cord, x2_cord, y2_cord });
             dataGridView1.Dock = DockStyle.Fill;
             dataGridView1.Location = new Point(0, 0);
-            dataGridView1.Margin = new Padding(4, 4, 4, 4);
+            dataGridView1.Margin = new Padding(4);
             dataGridView1.MultiSelect = false;
             dataGridView1.Name = "dataGridView1";
             dataGridView1.ReadOnly = true;
@@ -70,14 +70,6 @@
             x1_cord.ReadOnly = true;
             x1_cord.Width = 150;
             // 
-            // x2_cord
-            // 
-            x2_cord.HeaderText = "Кінець X";
-            x2_cord.MinimumWidth = 8;
-            x2_cord.Name = "x2_cord";
-            x2_cord.ReadOnly = true;
-            x2_cord.Width = 150;
-            // 
             // y1_cord
             // 
             y1_cord.HeaderText = "Початок Y";
@@ -85,6 +77,14 @@
             y1_cord.Name = "y1_cord";
             y1_cord.ReadOnly = true;
             y1_cord.Width = 150;
+            // 
+            // x2_cord
+            // 
+            x2_cord.HeaderText = "Кінець X";
+            x2_cord.MinimumWidth = 8;
+            x2_cord.Name = "x2_cord";
+            x2_cord.ReadOnly = true;
+            x2_cord.Width = 150;
             // 
             // y2_cord
             // 
@@ -100,7 +100,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1000, 562);
             Controls.Add(dataGridView1);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "MyTableForm";
             Text = "MyTableForm";
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
@@ -112,8 +112,8 @@
         private DataGridView dataGridView1;
         private DataGridViewTextBoxColumn Shape;
         private DataGridViewTextBoxColumn x1_cord;
-        private DataGridViewTextBoxColumn x2_cord;
         private DataGridViewTextBoxColumn y1_cord;
+        private DataGridViewTextBoxColumn x2_cord;
         private DataGridViewTextBoxColumn y2_cord;
     }
 }

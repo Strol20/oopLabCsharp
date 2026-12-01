@@ -109,21 +109,24 @@ namespace oop_lab
                 }
             }
 
-            // Коли користувач намалював нову фігуру або завантажив файл:
+            // ПІДПИСКА: Коли користувач намалював нову фігуру або завантажив файл:
             editor.ShapeAdded += shape =>
             {
                 if (_tableForm != null && !_tableForm.IsDisposed)
                 {
+                    // Фігура точно додана, якщо вона остання в масиві редактора
+                    int last = editor.Count() - 1;
+                    if (last < 0 || editor.GetShape(last) != shape) return;
                     _tableForm.AddRow(shape.Name, shape.X1, shape.Y1, shape.X2, shape.Y2);
                 }
             };
-
+            // ПІДПИСКА: Коли користувач обрав рядок у таблиці:
             _tableForm.RowSelected += index =>
             {
                 editor.SelectShape(index);
                 this.Invalidate();
             };
-
+            // ПІДПИСКА: Коли користувач видалив рядок у таблиці:
             _tableForm.RowDeleted += index =>
             {
                 editor.RemoveShape(index);
@@ -161,15 +164,8 @@ namespace oop_lab
                 _tableForm.Clear();
 
             }
-            
-
             editor.Load("shapes.txt");
             this.Invalidate();
-
-            
-
-
         }
-
     }
 }

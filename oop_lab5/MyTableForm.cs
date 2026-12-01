@@ -12,11 +12,8 @@ namespace oop_lab
 {
     public partial class MyTableForm : Form
     {
-        ///Підписка
-        /// <summary>
-        ///
-        /// </summary>
-        /// 
+        //Підписка
+
 
         public event Action? TableInitialized;
         public event Action<int>? RowSelected;
