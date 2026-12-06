@@ -2,6 +2,7 @@ using System;
 using System.Net;
 using System.Windows.Forms;
 using System.Drawing;
+using oop_labRgr.Properties;
 
 namespace oop_lab
 {
@@ -85,21 +86,7 @@ namespace oop_lab
         private static readonly string[] shapeImageFiles =
             { "dot.png", "line.png", "regectales.png", "elipse.png", "link.png", "box.png" };
 
-        // Завантажує зображення, вбудоване в exe (папка images, Build Action = Embedded resource)
-        private static Image LoadImage(string fileName)
-        {
-            var asm = typeof(Form1).Assembly;
-            foreach (string name in asm.GetManifestResourceNames())
-            {
-                if (name.EndsWith("." + fileName, StringComparison.OrdinalIgnoreCase))
-                {
-                    using Stream s = asm.GetManifestResourceStream(name);
-                    using Bitmap tmp = new Bitmap(s);
-                    return new Bitmap(tmp);   // копія, що не залежить від потоку
-                }
-            }
-            return null;   // ToolWin у такому разі покаже номер кнопки
-        }
+        // Завантажує зображення, вбудоване в властивість Resources (Resources.resx)
 
         private string currentShape = "Крапка";
         private MyTools tools;
@@ -109,11 +96,10 @@ namespace oop_lab
             if (tools == null || tools.IsDisposed)
             {
                 tools = new MyTools(this);
-                // зображення беремо з папки images (вбудовані в exe)
-                Image[] images = new Image[shapeImageFiles.Length];
-                for (int i = 0; i < images.Length; i++)
-                    images[i] = LoadImage(shapeImageFiles[i]);
-                tools.Create(2, 3, 48, images, shapeNames);   // конфігурація 2x3, кнопки 48 px
+                // зображення збережене в властивості Resources (Resources.resx)
+                Image[] images = { Resources.dot, Resources.line, Resources.regectales,
+                   Resources.elipse, Resources.link, Resources.box };
+                tools.Create(2, 3, 48, images, shapeNames);   // конфігурація 2x3, розмір 48 px
                 SyncTools();
             }
 
