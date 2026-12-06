@@ -57,29 +57,7 @@ namespace oop_lab
 
             this.Text = "Графічний редактор - " + shapeName;
 
-            // Оновлюємо галочки на ToolStrip
-            if (toolStrip1 != null)
-            {
-                foreach (ToolStripItem item in toolStrip1.Items)
-                {
-                    if (item is ToolStripButton btn)
-                    {
-                        btn.Checked = (btn.Text == shapeName);
-                    }
-                }
-            }
             // Оновлюємо галочки в MenuStrip
-            if (objectToolStripMenuItem != null)
-            {
-                // ТІЛЬКИ objectToolStripMenuItem
-                foreach (ToolStripItem item in objectToolStripMenuItem.DropDownItems)
-                {
-                    if (item is ToolStripMenuItem menuItem)
-                    {
-                        menuItem.Checked = (menuItem.Text == shapeName);
-                    }
-                }
-            }
         }
         // Спадкоємець немодального вікна ToolWin: тут визначається, що роблять кнопки
         class MyTools : MyToolWinClass
@@ -98,27 +76,44 @@ namespace oop_lab
             }
         }
 
-        // Порядок збігається з порядком кнопок на toolStrip1
+        //Всі фігури
         private static readonly string[] shapeNames =
             { "Крапка", "Лінія", "Прямокутник", "Еліпс", "Відрізок з кружечками", "Куб" };
+
+        // Їх фото
+        private static readonly string[] shapeImageFiles =
+            { "dot.png", "line.png", "regectales.png", "elipse.png", "link.png", "box.png" };
+
+        // Завантажує зображення, вбудоване в exe (папка images, Build Action = Embedded resource)
+        private static Image LoadImage(string fileName)
+        {
+            var asm = typeof(Form1).Assembly;
+            foreach (string name in asm.GetManifestResourceNames())
+            {
+                if (name.EndsWith("." + fileName, StringComparison.OrdinalIgnoreCase))
+                {
+                    using Stream s = asm.GetManifestResourceStream(name);
+                    using Bitmap tmp = new Bitmap(s);
+                    return new Bitmap(tmp);   // копія, що не залежить від потоку
+                }
+            }
+            return null;   // ToolWin у такому разі покаже номер кнопки
+        }
 
         private string currentShape = "Крапка";
         private MyTools tools;
 
         private void toolsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (tools == null)
+            if (tools == null || tools.IsDisposed)
             {
                 tools = new MyTools(this);
 
-                // зображення беремо з кнопок toolStrip1 (вони вже є у ресурсах форми)
-                Image[] images = {
-                    toolStripButton1.Image, toolStripButton2.Image, toolStripButton3.Image,
-                    toolStripButton4.Image, toolStripButton5.Image, toolStripButton6.Image
-                };
-
-                tools.Create(2, 3, 48, images, shapeNames, "Засоби");   // конфігурація 2x3, кнопки 48 px
-                SyncTools();
+                // зображення беремо з папки images (вбудовані в exe)
+                Image[] images = new Image[shapeImageFiles.Length];
+                for (int i = 0; i < images.Length; i++)
+                    images[i] = LoadImage(shapeImageFiles[i]);
+                tools.Create(2, 3, 48, images, shapeNames);   // конфігурація 2x3, кнопки 48 px
             }
 
             if (!tools.Visible)
@@ -133,23 +128,6 @@ namespace oop_lab
             if (tools == null || tools.IsDisposed) return;
             for (int i = 0; i < shapeNames.Length; i++)
                 tools.SetPressed(i, shapeNames[i] == currentShape);
-        }
-
-        // Обробник кліків кнопок і пунктів меню 
-        private void toolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            if (sender is ToolStripMenuItem clickedItem)
-            {
-                SelectShape(clickedItem.Text);
-            }
-        }
-
-        private void toolStripButton1_Click(object sender, EventArgs e)
-        {
-            if (sender is ToolStripButton clickedItem)
-            {
-                SelectShape(clickedItem.Text);
-            }
         }
     }
 }

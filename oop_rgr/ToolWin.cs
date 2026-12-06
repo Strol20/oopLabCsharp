@@ -6,127 +6,130 @@ namespace oop_lab
 {
     public class MyToolWinClass : Form
     {
-        private Control[] buttons = new Control[0];
-        private string[] hints;
+        private Control[] buttons = new Control[0]; // усі кнопки вікна
+        private string[] hints; 
         private string defaultTitle = "Засоби";
-
-        
-        public bool ExclusiveToggles { get; set; } = true;
-
-        /// <summary>Кількість кнопок (nx * ny).</summary>
-        public int ButtonCount => buttons.Length;
 
         public MyToolWinClass()
         {
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
-            ShowInTaskbar = false;
-            StartPosition = FormStartPosition.WindowsDefaultLocation;
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;   // вузький заголовок, розмір не змінюється
+            ShowInTaskbar = false;                               // не показувати окремо на панелі завдань
         }
 
-        /// Створює вікно потрібних розмірів з кнопками.
-        public void Create(int nx, int ny, int buttonSize,
-                           Image[] images = null, string[] hints = null,
-                           string title = "Засоби")
+        // nx, ny - скільки кнопок по горизонталі та вертикалі
+        // buttonSize - розмір однієї кнопки (квадрат) у пікселях
+        // images - масив картінок кнопок, hints - масив текстів підказки (будь-який з масивів може бути null)
+        public void Create(int nx, int ny, int buttonSize, Image[] images, string[] hints, string title = "Засоби")
         {
-            // Перевірка вхідних параметрів
-            if (nx <= 0 || ny <= 0 || buttonSize <= 0)
-                throw new ArgumentOutOfRangeException(nameof(nx), "nx, ny і buttonSize мають бути > 0");
-
-            // якщо Create викликають повторно, прибираємо старі кнопки
-            foreach (Control c in buttons)
-            {
-                Controls.Remove(c);
-                c.Dispose();
-            }
-
+            // 1. Запам'ятовуємо підказки та заголовок
             this.hints = hints;
             defaultTitle = title;
             Text = title;
 
+            // 2. Прибираємо старі кнопки (на випадок, якщо Create викликали вдруге)
+            Controls.Clear();
             buttons = new Control[nx * ny];
 
-            
+            // 3. Створюємо кнопки по одній
             for (int i = 0; i < buttons.Length; i++)
             {
-                int col = i % nx;
-                int row = i / nx;
+                int column = i % nx;   // номер стовпця
+                int row = i / nx;      // номер рядка
 
-                ButtonBase b;
+                // Кнопка 
+                ButtonBase button;
                 if (IsToggleButton(i))
-                    b = new CheckBox { Appearance = Appearance.Button };   // кнопка, що фіксується
+                {
+                    CheckBox checkBox = new CheckBox();
+                    checkBox.Appearance = Appearance.Button;   // CheckBox, що виглядає як кнопка
+                    button = checkBox;
+                }
                 else
-                    b = new Button();
+                {
+                    button = new Button();
+                }
 
-                b.Size = new Size(buttonSize, buttonSize);
-                b.Location = new Point(col * buttonSize, row * buttonSize);
-                b.Margin = Padding.Empty;
-                b.TabStop = false;
-                b.TextAlign = ContentAlignment.MiddleCenter;
+                button.Size = new Size(buttonSize, buttonSize);
+                button.Location = new Point(column * buttonSize, row * buttonSize);
+                button.TabStop = false;
+                button.Tag = i;   // у Tag зберігаємо номер кнопки, щоб знати, яку натиснули
 
+                // Картинка на кнопці (або номер, якщо картинки немає)
                 if (images != null && i < images.Length && images[i] != null)
                 {
-                    b.BackgroundImage = images[i];
-                    b.BackgroundImageLayout = ImageLayout.Zoom;
+                    button.BackgroundImage = images[i];
+                    button.BackgroundImageLayout = ImageLayout.Zoom;
                 }
                 else
                 {
-                    b.Text = (i + 1).ToString();   // якщо зображення не задано, показуємо номер
+                    button.Text = (i + 1).ToString();
                 }
 
-                int index = i;   // копія для лямбд
-                // обробники подій
-                b.Click += (s, e) => HandleClick(index);
-                b.MouseEnter += (s, e) => Text = HintFor(index);
-                b.MouseLeave += (s, e) => Text = defaultTitle;
+                // Події кнопки
+                button.Click += Button_Click;
+                button.MouseEnter += Button_MouseEnter;
+                button.MouseLeave += Button_MouseLeave;
 
-                buttons[i] = b;
-                Controls.Add(b);
+                buttons[i] = button;
+                Controls.Add(button);
             }
+
+            // 4. Розмір вікна точно під усі кнопки
             ClientSize = new Size(nx * buttonSize, ny * buttonSize);
-            ResumeLayout();
         }
 
-        
-        // Викликається при натисканні кнопки. Перевизначається у класі-спадкоємці.
-        protected virtual void OnToolButtonClick(int index) { }
+        // ---------- Методи для перевизначення у спадкоємці ----------
 
-        // <summary>
-        /// Чи є кнопка з номером index такою, що фіксується (режим).
-        /// Перевизначається у класі-спадкоємці. Викликати до Create().
-        /// </summary>
-        protected virtual bool IsToggleButton(int index) => false;
+        // Що робити, коли натиснули кнопку з номером index
+        protected virtual void OnToolButtonClick(int index)
+        {
+        }
 
-        /// <summary>Чи натиснута (зафіксована) кнопка.</summary>
-        public bool IsPressed(int index) =>
-            index >= 0 && index < buttons.Length && buttons[index] is CheckBox cb && cb.Checked;
+        // Чи кнопка з номером index є режимом (залишається натиснутою)
+        protected virtual bool IsToggleButton(int index)
+        {
+            return false;
+        }
 
-        /// <summary>Програмно зафіксувати/відпустити кнопку.</summary>
+        // Спец метод для встановлення стану кнопки (натиснута/не натиснута)
+        // На випадок, якщо є ще щось окрім менюшки
         public void SetPressed(int index, bool pressed)
         {
-            if (index >= 0 && index < buttons.Length && buttons[index] is CheckBox cb)
-                cb.Checked = pressed;
+            if (index < 0 || index >= buttons.Length) return;
+
+            if (buttons[index] is CheckBox checkBox)
+                checkBox.Checked = pressed;
         }
 
-        private void HandleClick(int index)
+        // Обробники подій кнопок
+
+        private void Button_Click(object sender, EventArgs e)
         {
-            if (ExclusiveToggles && buttons[index] is CheckBox cb && cb.Checked)
-            {
-                for (int j = 0; j < buttons.Length; j++)
-                    if (j != index && buttons[j] is CheckBox other)
-                        other.Checked = false;
-            }
+            int index = (int)((Control)sender).Tag;
+                for (int i = 0; i < buttons.Length; i++)
+                {
+                    if (i != index&& buttons[i] is CheckBox checkBox)
+                        SetPressed(i, false);
+                }
             OnToolButtonClick(index);
         }
-
-        private string HintFor(int index)
+        // Підказку показуємо у заголовку вікна
+        private void Button_MouseEnter(object sender, EventArgs e)
         {
-            if (hints != null && index < hints.Length && !string.IsNullOrEmpty(hints[index]))
-                return hints[index];
-            return defaultTitle;
+            
+            int index = (int)((Control)sender).Tag;
+
+            if (hints != null && index < hints.Length)
+                Text = hints[index];
         }
 
-        // Натискання "×" ховає вікно (його можна показати знову через меню).
-        // Коли закривається головне вікно (FormOwnerClosing), ToolWin закривається разом з ним.
+        private void Button_MouseLeave(object sender, EventArgs e)
+        {
+            Text = defaultTitle;
+        }
+
+        // Хрестик не закриває вікно, а ховає його, щоб його можна було показати знову.
+        // Коли закривається головна форма, ToolWin закривається разом з нею.
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             if (e.CloseReason == CloseReason.UserClosing)
