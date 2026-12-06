@@ -1,6 +1,7 @@
 using System;
 using System.Net;
 using System.Windows.Forms;
+using System.Drawing;
 
 namespace oop_lab
 {
@@ -57,7 +58,7 @@ namespace oop_lab
 
             this.Text = "Графічний редактор - " + shapeName;
 
-            // Оновлюємо галочки в MenuStrip
+
         }
         // Спадкоємець немодального вікна ToolWin: тут визначається, що роблять кнопки
         class MyTools : MyToolWinClass
@@ -108,16 +109,17 @@ namespace oop_lab
             if (tools == null || tools.IsDisposed)
             {
                 tools = new MyTools(this);
-
                 // зображення беремо з папки images (вбудовані в exe)
                 Image[] images = new Image[shapeImageFiles.Length];
                 for (int i = 0; i < images.Length; i++)
                     images[i] = LoadImage(shapeImageFiles[i]);
                 tools.Create(2, 3, 48, images, shapeNames);   // конфігурація 2x3, кнопки 48 px
+                SyncTools();
             }
 
             if (!tools.Visible)
                 tools.Show(this);    // немодально, this = власник
+                
             else
                 tools.Activate();
         }

@@ -26,7 +26,7 @@ namespace oop_lab
             return _instance;
         }
 
-        // 2. Стан редактора (перенесено з Form1)
+        // 2. Стан редактора 
         Point click;
         Point currentPoint;
         bool isDrawing = false; // Чи малюємо зараз лінію чи ні

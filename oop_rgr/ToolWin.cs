@@ -28,7 +28,7 @@ namespace oop_lab
 
             // 2. Прибираємо старі кнопки (на випадок, якщо Create викликали вдруге)
             Controls.Clear();
-            buttons = new Control[nx * ny];
+            buttons = new Control[hints.Length];
 
             // 3. Створюємо кнопки по одній
             for (int i = 0; i < buttons.Length; i++)
@@ -85,7 +85,7 @@ namespace oop_lab
         {
         }
 
-        // Чи кнопка з номером index є режимом (залишається натиснутою)
+        // Чи кнопка з можу бути натиснутою
         protected virtual bool IsToggleButton(int index)
         {
             return false;
