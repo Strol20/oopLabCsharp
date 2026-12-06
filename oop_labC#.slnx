@@ -3,4 +3,5 @@
   <Project Path="oop_lab3/oop_lab3.csproj" />
   <Project Path="oop_lab4/oop_lab4.csproj" />
   <Project Path="oop_lab5/oop_lab5.csproj" />
+  <Project Path="oop_rgr/oop_labRgr.csproj" />
 </Solution>
