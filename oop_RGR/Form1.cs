@@ -61,7 +61,7 @@ namespace oop_lab
 
 
         }
-        // Спадкоємець немодального вікна ToolWin: тут визначається, що роблять кнопки
+        // Параметри кнопок інструментів, що показуються у вікні ToolWin
         class MyTools : MyToolWinClass
         {
             private readonly Form1 main;
@@ -82,9 +82,6 @@ namespace oop_lab
         private static readonly string[] shapeNames =
             { "Крапка", "Лінія", "Прямокутник", "Еліпс", "Відрізок з кружечками", "Куб" };
 
-        // Їх фото
-        private static readonly string[] shapeImageFiles =
-            { "dot.png", "line.png", "regectales.png", "elipse.png", "link.png", "box.png" };
 
         // Завантажує зображення, вбудоване в властивість Resources (Resources.resx)
 
@@ -100,6 +97,8 @@ namespace oop_lab
                 Image[] images = { Resources.dot, Resources.line, Resources.regectales,
                    Resources.elipse, Resources.link, Resources.box };
                 tools.Create(2, 3, 48, images, shapeNames);   // конфігурація 2x3, розмір 48 px
+                tools.StartPosition = FormStartPosition.Manual;
+                tools.Location = new Point(this.Left - 100, this.Top + 50);
                 SyncTools();
             }
 
