@@ -58,6 +58,16 @@ namespace oop_lab
                 return false;
             }
         }
+        public void ClearShapes(Control canvas)
+        {
+            for (int i = 0; i < shapeCount; i++)
+            {
+                pcshape[i] = null;
+            }
+            shapeCount = 0;
+            canvas.Invalidate();
+        }
+
         public void MouseDown(MouseEventArgs e, Control canvas)
         {
 

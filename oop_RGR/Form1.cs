@@ -8,6 +8,8 @@ namespace oop_lab
 {
     public partial class Form1 : Form
     {
+        private string currentShape = "Крапка";
+        private MyToolWinClass tools;
         myEditor editor = myEditor.getInstance();
         private ToolButton[] toolButtons;
         public Form1()
@@ -23,7 +25,7 @@ namespace oop_lab
             new ShapeButton(this, "Еліпс", Resources.elipse),
             new ShapeButton(this, "Відрізок з кружечками", Resources.link),
             new ShapeButton(this, "Куб", Resources.box),
-            //new ClearButton(null, Resources.clear)
+            new ClearButton(this)//, Resources.clear)
             };
         }
 
@@ -67,21 +69,19 @@ namespace oop_lab
             // Встановлюємо шаблон малювання
             editor.SetShape(shapeName);
             currentShape = shapeName;
-            SyncTools();
 
             this.Text = "Графічний редактор - " + shapeName;
-
 
         }
         // Параметри кнопок інструментів, що показуються у вікні ToolWin
 
+        // Об'єкти кнопок інструментів
         class ShapeButton : ToolButton
         {
             private Form1 main;
             public string ShapeName;
 
-            public ShapeButton(Form1 main, string shapeName, Image picture)
-                : base(shapeName, picture, true)
+            public ShapeButton(Form1 main, string shapeName, Image picture) : base(shapeName, picture, true)
             {
                 this.main = main;
                 ShapeName = shapeName;
@@ -97,57 +97,33 @@ namespace oop_lab
         {
             private Form1 main;
 
-            public ClearButton(Form1 main, Image picture) : base("Очистити полотно", picture, false)
+            public ClearButton(Form1 main, Image picture = null) : base("Очистити полотно", picture, false)
             {
                 this.main = main;
             }
 
             public override void OnClick()
             {
-                //main.ClearCanvas();
+                main.editor.ClearShapes(main);
             }
         }
-        // Об'єкти кнопок інструментів
 
 
-
-        class MyTools : MyToolWinClass
-        {
-            private readonly Form1 main;
-
-            public MyTools(Form1 main) { this.main = main; }
-
-            // усі кнопки - режими, що фіксуються
-            protected override bool IsToggleButton(int index) => true;
-
-            //protected override void OnToolButtonClick(int index)
-            //{
-            //    if (index < shapeNames.Length)
-            //        main.SelectShape(shapeNames[index]);
-            //}
-        }
-
-        //Всі фігури
-        /// <summary>
-        /// Окремий обект кнопка з усім 
-        /// </summary>
-        private static readonly string[] shapeNames =
-            { "Крапка", "Лінія", "Прямокутник", "Еліпс", "Відрізок з кружечками", "Куб" };
 
 
         // Завантажує зображення, вбудоване в властивість Resources (Resources.resx)
 
-        private string currentShape = "Крапка";
-        private MyTools tools;
 
         private void toolsToolStripMenuItem_Click(object sender, EventArgs e)
         {
+        tools = new MyToolWinClass();
 
             if (tools == null || tools.IsDisposed)
             {
-                tools = new MyTools(this);
+
+        
                 // зображення збережене в властивості Resources (Resources.resx)
-                tools.Create(2, 3, 48, toolButtons);//images, shapeNames);   // конфігурація 2x3, розмір 48 px
+                tools.Create(2, 4, 48, toolButtons);
                 tools.StartPosition = FormStartPosition.Manual;
                 tools.Location = new Point(this.Left - 100, this.Top + 50);
                 SyncTools();
@@ -160,12 +136,13 @@ namespace oop_lab
                 tools.Activate();
         }
 
-        // Показати у ToolWin, яка фігура зараз вибрана
+        //Показати у ToolWin, яка фігура зараз вибрана
         private void SyncTools()
         {
             if (tools == null || tools.IsDisposed) return;
             for (int i = 0; i < toolButtons.Length; i++)
-                tools.SetPressed(i, toolButtons[i].ShapeName == currentShape);
+                if (toolButtons[i] is ShapeButton)
+                    tools.SetPressed(i, ((ShapeButton)toolButtons[i]).ShapeName == currentShape);
         }
     }
 }

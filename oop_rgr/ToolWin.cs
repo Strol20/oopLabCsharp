@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace oop_lab
 {
-    // Клас для кнопки інструменту
+
     public class ToolButton
     {
         public string Hint;      // підказка
@@ -22,11 +22,11 @@ namespace oop_lab
         public virtual void OnClick() { }
     }
 
-    // Клас для вікна інструментів
+
     public class MyToolWinClass : Form
     {
         private Control[] buttons = new Control[0]; // усі кнопки вікна
-        private string[] hints; 
+
         private string defaultTitle = "Засоби";
         private ToolButton[] toolButtons;
 
@@ -38,31 +38,27 @@ namespace oop_lab
 
         // nx, ny - скільки кнопок по горизонталі та вертикалі
         // buttonSize - розмір однієї кнопки (квадрат) у пікселях
-        // images - масив картінок кнопок, hints - масив текстів підказки (будь-який з масивів може бути null)
-        public void Create(int nx, int ny, int buttonSize, ToolButton[] toolButtons)//Image[] images, string[] hints)
+        // items - масив кнопок, які треба створити
+        public void Create(int nx, int ny, int buttonSize, ToolButton[] items)
         {
             // 1. Запам'ятовуємо підказки та заголовок
-            this.toolButtons = toolButtons;
-            this.hints = toolButtons.Select(tb => tb.Hint).ToArray();
 
-            defaultTitle = "Засоби";
-            Text = defaultTitle;
-            hints = toolButtons.Select(tb => tb.Hint).ToArray();
+            this.toolButtons = items;
+
+            this.Text = defaultTitle;
 
             // 2. Прибираємо старі кнопки (на випадок, якщо Create викликали вдруге)
             Controls.Clear();
-            buttons = new Control[hints.Length];
+            buttons = new Control[toolButtons.Length];
 
-            // 3. Створюємо кнопки по одній
-            //for (int i = 0; i < buttons.Length; i++)
             int i = 0;
             foreach (var toolButton in toolButtons)
             {
                 int column = i % nx;   // номер стовпця
                 int row = i / nx;      // номер рядка
 
-                // Кнопка 
-                
+                // Кнопка інтерфейсу
+
                 ButtonBase button;
                 if (toolButton.IsToggle)
                 {
@@ -78,9 +74,9 @@ namespace oop_lab
                 button.Size = new Size(buttonSize, buttonSize);
                 button.Location = new Point(column * buttonSize, row * buttonSize);
                 button.TabStop = false;
-                button.Tag = i;   // у Tag зберігаємо номер кнопки, щоб знати, яку натиснули
+                button.Tag = toolButton;   // у Tag зберігаємо об'єкт кнопки, щоб знати, яку натиснули
 
-                // Картинка на кнопці (або номер, якщо картинки немає)
+
                 if (toolButton.Picture != null)
                 {
                     button.BackgroundImage = toolButton.Picture;
@@ -105,22 +101,8 @@ namespace oop_lab
             ClientSize = new Size(nx * buttonSize, ny * buttonSize);
         }
 
-        // ---------- Методи для перевизначення у спадкоємці ----------
-
-        // Що робити, коли натиснули кнопку з номером index
-        protected virtual void OnToolButtonClick(int index)
-        {
-            toolButtons[index].OnClick();
-        }
-
-        // Чи кнопка з можу бути натиснутою
-        protected virtual bool IsToggleButton(int index)
-        {
-            return false;
-        }
 
         // Спец метод для встановлення стану кнопки (натиснута/не натиснута)
-        // На випадок, якщо є ще щось окрім менюшки
         public void SetPressed(int index, bool pressed)
         {
             if (index < 0 || index >= buttons.Length) return;
@@ -133,21 +115,24 @@ namespace oop_lab
 
         private void Button_Click(object sender, EventArgs e)
         {
-            int index = (int)((Control)sender).Tag;
-                for (int i = 0; i < buttons.Length; i++)
-                {
-                    if (i != index&& buttons[i] is CheckBox checkBox)
-                        SetPressed(i, false);
-                }
-            OnToolButtonClick(index);
+            Control clickedButton = (Control)sender;
+            ToolButton toolButton = (ToolButton)clickedButton.Tag;
+
+            if (toolButton.IsToggle)   // якщо кнопка фіксується, знімаємо інші
+            {
+                foreach (Control c in buttons)
+                    if (c != clickedButton && c is CheckBox checkBox)
+                        checkBox.Checked = false;
+            }
+
+            toolButton.OnClick();
         }
+
+
         // Підказку показуємо у заголовку вікна
         private void Button_MouseEnter(object sender, EventArgs e)
         {
-            int index = (int)((Control)sender).Tag;
-
-            if (hints != null && index < hints.Length)
-                Text = hints[index];
+            Text = ((ToolButton)((Control)sender).Tag).Hint;
         }
 
         private void Button_MouseLeave(object sender, EventArgs e)
