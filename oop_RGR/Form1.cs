@@ -12,6 +12,7 @@ namespace oop_lab
         private MyToolWinClass tools;
         myEditor editor = myEditor.getInstance();
         private ToolButton[] toolButtons;
+        private bool isDrawing = false;
         public Form1()
         {
             InitializeComponent();
@@ -34,7 +35,7 @@ namespace oop_lab
             Graphics g = e.Graphics;
             editor.paint(sender, e);
         }
-        private bool isDrawing = false;
+
         private void Form1_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
@@ -116,12 +117,12 @@ namespace oop_lab
 
         private void toolsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-        tools = new MyToolWinClass();
+
 
             if (tools == null || tools.IsDisposed)
             {
 
-        
+                tools = new MyToolWinClass();
                 // зображення збережене в властивості Resources (Resources.resx)
                 tools.Create(2, 4, 48, toolButtons);
                 tools.StartPosition = FormStartPosition.Manual;

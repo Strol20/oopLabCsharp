@@ -11,7 +11,7 @@ namespace oop_lab
 {
     public class myEditor
     {
-        // 1. Глобальний статичний об'єкт N21
+        // Глобальний статичний об'єкт N21
         //Singeltone
         private static myEditor _instance;
 
@@ -26,10 +26,10 @@ namespace oop_lab
             return _instance;
         }
 
-        // 2. Стан редактора 
-        Point click;
+        // Стан редактора 
+        Point startPoint;
         Point currentPoint;
-        bool isDrawing = false; // Чи малюємо зараз лінію чи ні
+        bool isDrawing = false; 
 
         private string currentShapePrototype = "DotShape";
         private Shape currentDrawingShape = null;
@@ -72,7 +72,7 @@ namespace oop_lab
         {
 
                 isDrawing = true;
-                click = e.Location;
+                startPoint = e.Location;
                 currentPoint = e.Location;
                 currentDrawingShape = CreateShapeInstance(currentShapePrototype);
                 canvas.Invalidate();
@@ -82,9 +82,9 @@ namespace oop_lab
         {
                 currentPoint = e.Location;
 
-                currentDrawingShape.SetCoordinates(click.X, click.Y, currentPoint.X, currentPoint.Y);
+                currentDrawingShape.SetCoordinates(startPoint.X, startPoint.Y, currentPoint.X, currentPoint.Y);
 
-                // TODO: Новий методля для обмеження динамічного масиву
+                
                 AddShapeToDynamicArray(currentDrawingShape);
                 currentDrawingShape = null;
                 isDrawing = false;
@@ -141,7 +141,7 @@ namespace oop_lab
             }
             if (isDrawing)
             {
-                currentDrawingShape.SetCoordinates(click.X, click.Y, currentPoint.X, currentPoint.Y);
+                currentDrawingShape.SetCoordinates(startPoint.X, startPoint.Y, currentPoint.X, currentPoint.Y);
                 currentDrawingShape.Draw(g, isDrawing);
             }
         }
